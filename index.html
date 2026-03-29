@@ -1,258 +1,682 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Café Del Mondo | مقهى العالم</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Café Del Mondo | مقهى العالم</title>
+  <meta name="description" content="Global Flavors • Modern Vibes — Serving Coffee & Culture in Utica, NY. Crafted With Care."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <nav class="navbar">
-            <div class="logo">
-                <a href="#home"><img src="assets/logo.jpg" alt="Café Del Mondo Logo"></a>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#menu">Menu</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
-        </nav>
-    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-overlay"></div>
-        <div class="hero-content fade-in">
-            <h1>Café Del Mondo</h1>
-            <h2 class="arabic">مقهى العالم</h2>
-            <p>Global Flavors • Modern Vibes</p>
-            <p>Serving Coffee & Culture | Crafted With Care 🤍☕️</p>
-            <a href="#menu" class="btn">Explore Menu</a>
+<!-- ░░ CURSOR ░░ -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- ░░ PAGE LOADER ░░ -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <img src="assets/logo.jpg" alt="Café Del Mondo" class="loader-logo"/>
+    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+    <p class="loader-text" id="loaderText">Brewing something beautiful…</p>
+  </div>
+</div>
+
+<!-- ░░ NAV ░░ -->
+<nav class="nav" id="nav">
+  <div class="nav-container">
+    <a href="#hero" class="nav-brand">
+      <img src="assets/logo.jpg" alt="Logo" class="nav-logo-img"/>
+      <span class="nav-brand-text">
+        <span class="en">Café Del Mondo</span>
+        <span class="ar">مقهى العالم</span>
+      </span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" class="nav-link" data-text="About">About</a></li>
+      <li><a href="#menu" class="nav-link" data-text="Menu">Menu</a></li>
+      <li><a href="#gallery" class="nav-link" data-text="Gallery">Gallery</a></li>
+      <li><a href="#visit" class="nav-link" data-text="Visit">Visit</a></li>
+      <li>
+        <a href="https://www.instagram.com/cafedelmondo_315" target="_blank" class="nav-ig-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </a>
+      </li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-overlay" id="navOverlay"></div>
+</nav>
+
+<!-- ░░ HERO ░░ -->
+<section class="hero" id="hero">
+  <div class="hero-media">
+    <img src="assets/img15.jpg" alt="Café interior" class="hero-img" id="heroImg"/>
+    <div class="hero-grain"></div>
+    <div class="hero-vignette"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge reveal-fade" data-delay="0">
+      <span>✦ Utica, NY ✦</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="hero-line reveal-clip" data-delay="100">Café Del</span>
+      <span class="hero-line italic reveal-clip" data-delay="220">Mondo</span>
+      <span class="hero-line arabic reveal-clip" data-delay="340">مقهى العالم</span>
+    </h1>
+    <p class="hero-tagline reveal-fade" data-delay="500">
+      Global Flavors &nbsp;·&nbsp; Modern Vibes &nbsp;·&nbsp; Crafted With Care 🤍
+    </p>
+    <div class="hero-actions reveal-fade" data-delay="650">
+      <a href="#menu" class="btn-gold">
+        <span>Explore Menu</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#visit" class="btn-outline-white">Find Us</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-cue">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <span>Scroll</span>
+  </div>
+
+  <!-- floating stat pills -->
+  <div class="hero-pills">
+    <div class="hero-pill reveal-fade" data-delay="800">☕ 40+ Drinks</div>
+    <div class="hero-pill reveal-fade" data-delay="950">🌍 Global Flavors</div>
+    <div class="hero-pill reveal-fade" data-delay="1100">🤍 Muslim-Owned</div>
+  </div>
+</section>
+
+<!-- ░░ MARQUEE ░░ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-inner" id="marqueeInner">
+      <span>Arabic Coffee</span><span class="dot">✦</span>
+      <span>Strawberry Matcha</span><span class="dot">✦</span>
+      <span>Fig Cream Latte</span><span class="dot">✦</span>
+      <span>Karak Chai</span><span class="dot">✦</span>
+      <span>Turkish Tea</span><span class="dot">✦</span>
+      <span>Pistachio Latte</span><span class="dot">✦</span>
+      <span>Dragonfruit Refresher</span><span class="dot">✦</span>
+      <span>Moroccan Tea</span><span class="dot">✦</span>
+      <span>Cold Brew</span><span class="dot">✦</span>
+      <span>Matcha Mojito</span><span class="dot">✦</span>
+      <span>Aztec Latte</span><span class="dot">✦</span>
+      <span>Fresh Bakery</span><span class="dot">✦</span>
+    </div>
+    <div class="marquee-inner" aria-hidden="true">
+      <span>Arabic Coffee</span><span class="dot">✦</span>
+      <span>Strawberry Matcha</span><span class="dot">✦</span>
+      <span>Fig Cream Latte</span><span class="dot">✦</span>
+      <span>Karak Chai</span><span class="dot">✦</span>
+      <span>Turkish Tea</span><span class="dot">✦</span>
+      <span>Pistachio Latte</span><span class="dot">✦</span>
+      <span>Dragonfruit Refresher</span><span class="dot">✦</span>
+      <span>Moroccan Tea</span><span class="dot">✦</span>
+      <span>Cold Brew</span><span class="dot">✦</span>
+      <span>Matcha Mojito</span><span class="dot">✦</span>
+      <span>Aztec Latte</span><span class="dot">✦</span>
+      <span>Fresh Bakery</span><span class="dot">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- ░░ ABOUT ░░ -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about-layout">
+
+      <!-- Left: image collage -->
+      <div class="about-collage">
+        <div class="collage-main reveal-up" data-delay="0">
+          <img src="assets/img8.jpg" alt="Café interior — colorful Talavera tile wall"/>
+          <div class="collage-badge">Est. 2024</div>
         </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about section-padding">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2>Our Story</h2>
-                <div class="underline"></div>
-            </div>
-            <div class="about-content grid-2">
-                <div class="about-text slide-in-left">
-                    <h3>Welcome to Café Del Mondo</h3>
-                    <p>Located in the heart of Utica, NY, Café Del Mondo is more than just a coffee shop. It's a gathering place where global flavors meet modern vibes.</p>
-                    <p>Founded and run with passion, we take pride in serving ethically sourced coffee, culturally inspired specialty drinks, and a warm atmosphere where everyone feels at home.</p>
-                    <p>Whether you're stopping by for your morning espresso, a mid-day matcha, or an evening Moroccan tea, every cup is crafted with care.</p>
-                </div>
-                <div class="about-images slide-in-right">
-                    <img src="assets/img1.jpg" alt="Café Interior" class="about-img main-img">
-                    <img src="assets/img2.jpg" alt="Coffee Crafting" class="about-img sub-img">
-                </div>
-            </div>
+        <div class="collage-secondary">
+          <div class="collage-sm reveal-up" data-delay="120">
+            <img src="assets/img12.jpg" alt="Arabic lounge with Bismillah calligraphy"/>
+          </div>
+          <div class="collage-sm reveal-up" data-delay="240">
+            <img src="assets/img9.jpg" alt="Interior with olive tree"/>
+          </div>
         </div>
-    </section>
-
-    <!-- Menu Section -->
-    <section id="menu" class="menu section-padding bg-light">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2>Our Menu</h2>
-                <div class="underline"></div>
-            </div>
-            
-            <div class="announcement fade-in">
-                <p>✨ Keep an eye out for NEW weekly drinks and fresh bakery items! ✨</p>
-            </div>
-
-            <div class="mobile-swipe-hint"><span>Swipe to explore menu</span> <i class="fas fa-arrow-right"></i></div>
-
-            <div class="menu-grid">
-                <!-- Standard Coffee -->
-                <div class="menu-category fade-in">
-                    <h3>Standard Coffee</h3>
-                    <ul class="menu-list">
-                        <li>Espresso</li>
-                        <li>Americano</li>
-                        <li>Cappuccino</li>
-                        <li>Latte</li>
-                        <li>Mocha</li>
-                        <li>Macchiato</li>
-                        <li>Flat White</li>
-                        <li>Cortado</li>
-                        <li>Drip Coffee</li>
-                        <li>Cold Brew</li>
-                        <li>Doppio</li>
-                    </ul>
-                </div>
-
-                <!-- Specialty Coffee & Tea -->
-                <div class="menu-category fade-in">
-                    <h3>Specialty Coffee & Tea</h3>
-                    <ul class="menu-list">
-                        <li>Arabic Coffee</li>
-                        <li>Turkish Coffee</li>
-                        <li>Café Cubano</li>
-                        <li>Caffè Siciliano</li>
-                        <li>Cafe Con Panela</li>
-                        <li>Moroccan Tea</li>
-                        <li>* Karkade</li>
-                        <li>Karak Chai</li>
-                        <li>Spiced Chai</li>
-                        <li>Turkish Tea</li>
-                    </ul>
-                </div>
-
-                <!-- Specialty Lattes -->
-                <div class="menu-category fade-in">
-                    <h3>Specialty Lattes</h3>
-                    <ul class="menu-list">
-                        <li>Pistachio latte</li>
-                        <li>Spanish Latte</li>
-                        <li>Fig Cream Latte</li>
-                        <li>Biscotti Latte</li>
-                        <li>Aztec Latte</li>
-                        <li>Latte de Guayaba</li>
-                    </ul>
-                </div>
-
-                <!-- Specialty Matcha -->
-                <div class="menu-category fade-in">
-                    <h3>Specialty Matcha</h3>
-                    <ul class="menu-list">
-                        <li>Double Matcha</li>
-                        <li>Matcha Mojito</li>
-                        <li>Strawberry Matcha</li>
-                        <li>Coconut Thai Matcha</li>
-                    </ul>
-                </div>
-
-                <!-- Refreshers & Energy -->
-                <div class="menu-category fade-in">
-                    <h3>Refreshers</h3>
-                    <ul class="menu-list">
-                        <li>Amazon Refresher</li>
-                        <li>Sicilian Spark</li>
-                        <li>Acai Refresher</li>
-                        <li>Dragonfruit Refresher</li>
-                    </ul>
-                    <h3 class="mt-2">Energy Boost</h3>
-                    <ul class="menu-list">
-                        <li>Paradise Punch</li>
-                        <li>Latin Lightning</li>
-                        <li>Made with RedBull</li>
-                    </ul>
-                </div>
-
-                <!-- Additions -->
-                <div class="menu-category fade-in additions">
-                    <h3>Personalized Options</h3>
-                    <p class="subtitle">Ask your barista for personalized options</p>
-                    <div class="additions-grid">
-                        <div>
-                            <h4>Cold Foam</h4>
-                            <ul>
-                                <li>Sweet Cream</li>
-                                <li>Mocha Cream</li>
-                                <li>Strawberry</li>
-                                <li>Cardamom</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4>Milk Alternatives</h4>
-                            <ul>
-                                <li>Whole Milk</li>
-                                <li>Almond Milk</li>
-                                <li>2% Milk</li>
-                                <li>Oat Milk</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="collage-accent reveal-up" data-delay="360">
+          <img src="assets/img16.jpg" alt="Bar counter with botanical garnishes"/>
         </div>
-    </section>
+      </div>
 
-    <!-- Gallery Section -->
-    <section id="gallery" class="gallery section-padding">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2>Gallery</h2>
-                <div class="underline"></div>
-            </div>
-            
-            <div class="mobile-swipe-hint"><span>Swipe to view gallery</span> <i class="fas fa-arrow-right"></i></div>
+      <!-- Right: text -->
+      <div class="about-copy">
+        <span class="eyebrow reveal-fade" data-delay="0">Our Story</span>
+        <h2 class="display-title reveal-up" data-delay="80">
+          Where the World<br/>
+          <em>Meets in a Cup</em>
+        </h2>
+        <p class="body-lg reveal-fade" data-delay="180">
+          Nestled at 110 Bleecker Street in Utica, NY, Café Del Mondo is a labor of love — a vision brought to life by a young Muslim woman who dared to create a space where every culture feels at home.
+        </p>
+        <p class="body-md reveal-fade" data-delay="260">
+          Our name says it all: <em>Del Mondo</em> — "of the world." From velvety Arabic Coffee and ritually brewed Karak Chai to vibrant Matcha Mojitos and bold Aztec Lattes, every sip is a passport stamp. Hand-painted Talavera tiles, an olive tree, antique maps, and Bismillah calligraphy make every corner a discovery.
+        </p>
 
-            <div class="gallery-wrapper fade-in">
-                <div class="gallery-track">
-                    <!-- Images will be injected here via JS to create a masonry or slider -->
-                </div>
-            </div>
+        <div class="about-pillars reveal-fade" data-delay="340">
+          <div class="pillar">
+            <span class="pillar-icon">🌍</span>
+            <strong>Global Flavors</strong>
+            <p>40+ drinks from Arabic, Turkish, Latin & beyond</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">✨</span>
+            <strong>Modern Vibes</strong>
+            <p>Warm, curated space for work, rest & wonder</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">🤍</span>
+            <strong>Crafted With Care</strong>
+            <p>Real ingredients, real love, real community</p>
+          </div>
         </div>
-    </section>
+      </div>
 
-    <!-- Contact & Location Header -->
-    <section id="contact" class="contact section-padding bg-coffee">
-        <div class="container">
-            <div class="contact-grid">
-                <div class="contact-info fade-in">
-                    <h2>Visit Us</h2>
-                    <div class="info-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <p>110 Bleecker st, Utica, NY, United States</p>
-                    </div>
-                    <div class="info-item">
-                        <i class="fab fa-instagram"></i>
-                        <p><a href="https://www.instagram.com/cafedelmondo_315?igsh=MXM2N2x2M3d1MWxwNg==" target="_blank">@cafedelmondo_315</a></p>
-                    </div>
-                    
-                    <div class="hours mt-2">
-                        <h3>Opening Hours</h3>
-                        <ul>
-                            <li><span>Monday - Thursday:</span> 7 am - 9 pm</li>
-                            <li><span>Friday:</span> 7 am - 10 pm</li>
-                            <li><span>Saturday:</span> 8 am - 10 pm</li>
-                            <li><span>Sunday:</span> 8 am - 6 pm</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="map-container fade-in">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2930.34241684346!2d-75.2281896!3d43.1022131!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d94121da3b6d31%3A0xc3f7a14705bd0c15!2s110%20Bleecker%20St%2C%20Utica%2C%20NY%2013501!5e0!3m2!1sen!2sus!4v1711310000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-            </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ SIGNATURE DRINKS ░░ -->
+<section class="sigs section" id="sigs">
+  <div class="sigs-bg">
+    <img src="assets/img16.jpg" alt="" aria-hidden="true"/>
+    <div class="sigs-overlay"></div>
+  </div>
+  <div class="container">
+    <div class="section-head centered">
+      <span class="eyebrow light reveal-fade" data-delay="0">Crafted Daily</span>
+      <h2 class="display-title light reveal-up" data-delay="80">
+        Drinks You'll<br/><em>Dream About</em>
+      </h2>
+    </div>
+    <div class="sigs-scroll">
+      <div class="sigs-track">
+
+        <div class="sig-card reveal-up" data-delay="0">
+          <div class="sig-img">
+            <img src="assets/img6.jpg" alt="Double Matcha"/>
+            <div class="sig-shine"></div>
+          </div>
+          <div class="sig-body">
+            <span class="sig-cat">Specialty Matcha</span>
+            <h3>Double Matcha</h3>
+            <p>Ceremonial grade matcha, layered perfection, topped with silky cold foam.</p>
+          </div>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <h2>Café Del Mondo</h2>
-                    <h3 class="arabic">مقهى العالم</h3>
-                </div>
-                <div class="footer-fine-print">
-                    <p>CAFÉ DEL MONDO TAKES GREAT CARE IN PREPARING ALL FOOD AND BEVERAGES. HOWEVER, PLEASE BE ADVISED THAT OUR PRODUCTS MAY CONTAIN OR COME INTO CONTACT WITH COMMON ALLERGENS, INCLUDING BUT NOT LIMITED TO NUTS, WHEAT, SOY, DAIRY, AND EGGS. CUSTOMERS WITH FOOD ALLERGIES OR SENSITIVITIES ARE ENCOURAGED TO INFORM OUR STAFF BEFORE PLACING AN ORDER. CAFÉ DEL MONDO IS NOT RESPONSIBLE OR LIABLE FOR ANY ALLERGIC REACTIONS, ILLNESSES, OR ADVERSE EFFECTS THAT MAY RESULT FROM THE CONSUMPTION OF OUR FOOD OR BEVERAGES.</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Café Del Mondo. All Rights Reserved.</p>
-            </div>
+        <div class="sig-card reveal-up" data-delay="120">
+          <div class="sig-img">
+            <img src="assets/img19.jpg" alt="Fig Cream Latte"/>
+            <div class="sig-shine"></div>
+          </div>
+          <div class="sig-body">
+            <span class="sig-cat">Specialty Latte</span>
+            <h3>Fig Cream Latte</h3>
+            <p>Bold espresso layered under silky cream, crowned with a dried fig slice.</p>
+          </div>
         </div>
-    </footer>
 
-    <script src="js/main.js"></script>
+        <div class="sig-card reveal-up" data-delay="240">
+          <div class="sig-img">
+            <img src="assets/img20.jpg" alt="Karak Chai"/>
+            <div class="sig-shine"></div>
+          </div>
+          <div class="sig-body">
+            <span class="sig-cat">Specialty Tea</span>
+            <h3>Karak Chai</h3>
+            <p>Gulf-style spiced tea, brewed deep and served in traditional gold-rimmed glass.</p>
+          </div>
+        </div>
+
+        <div class="sig-card reveal-up" data-delay="360">
+          <div class="sig-img">
+            <img src="assets/img5.jpg" alt="Strawberry Matcha"/>
+            <div class="sig-shine"></div>
+          </div>
+          <div class="sig-body">
+            <span class="sig-cat">Specialty Matcha</span>
+            <h3>Strawberry Matcha</h3>
+            <p>Vibrant matcha with freeze-dried strawberry crumble — beautiful inside and out.</p>
+          </div>
+        </div>
+
+        <div class="sig-card reveal-up" data-delay="480">
+          <div class="sig-img">
+            <img src="assets/img13.jpg" alt="Dragon Fruit Refresher"/>
+            <div class="sig-shine"></div>
+          </div>
+          <div class="sig-body">
+            <span class="sig-cat">Refresher</span>
+            <h3>Dragonfruit Refresher</h3>
+            <p>Vivid, fruity, and refreshing — garnished with a citrus wheel and fresh herbs.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ SPLIT SHOWCASE ░░ -->
+<section class="showcase section">
+  <div class="container">
+    <div class="showcase-layout">
+      <div class="showcase-media reveal-left" data-delay="0">
+        <div class="showcase-img-wrap">
+          <img src="assets/img5.jpg" alt="Colorful drinks on tray" class="showcase-img-main"/>
+          <div class="showcase-img-float reveal-up" data-delay="200">
+            <img src="assets/img18.jpg" alt="Ingredient jars"/>
+          </div>
+        </div>
+      </div>
+      <div class="showcase-copy reveal-right" data-delay="0">
+        <span class="eyebrow reveal-fade" data-delay="80">Real Ingredients</span>
+        <h2 class="display-title reveal-up" data-delay="140">
+          Every Drink,<br/><em>A Work of Art</em>
+        </h2>
+        <p class="body-lg reveal-fade" data-delay="220">
+          From hand-sliced dried citrus to whole figs and freeze-dried berries — our garnishes aren't decoration. They're flavour.
+        </p>
+        <p class="body-md reveal-fade" data-delay="300">
+          Our barista curates each cup with specialty syrups, natural toppings, and the kind of attention to detail you can taste. No shortcuts. No compromises.
+        </p>
+        <div class="ingredient-tags reveal-fade" data-delay="380">
+          <span>🍊 Dried Citrus</span>
+          <span>🍑 Dried Figs</span>
+          <span>🍓 Freeze-dried Berry</span>
+          <span>🌿 Natural Syrups</span>
+          <span>🥛 4 Milk Options</span>
+        </div>
+        <a href="#menu" class="btn-gold reveal-fade" data-delay="460">
+          <span>View Full Menu</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ MENU ░░ -->
+<section class="menu section" id="menu">
+  <div class="menu-bg-deco" aria-hidden="true">
+    <div class="deco-circle c1"></div>
+    <div class="deco-circle c2"></div>
+  </div>
+  <div class="container">
+    <div class="section-head centered">
+      <span class="eyebrow reveal-fade" data-delay="0">Our Menu</span>
+      <h2 class="display-title reveal-up" data-delay="80">
+        Flavors From<br/><em>Every Corner of the World</em>
+      </h2>
+      <p class="menu-announce reveal-fade" data-delay="160">
+        ✨ New weekly drinks & fresh bakery items — keep an eye out!
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="menu-tabs-wrap">
+      <div class="menu-tabs" id="menuTabs" role="tablist">
+        <button class="tab active" data-tab="standard" role="tab" aria-selected="true">Standard Coffee</button>
+        <button class="tab" data-tab="specialty" role="tab">Specialty Coffee & Tea</button>
+        <button class="tab" data-tab="matcha" role="tab">Specialty Matcha</button>
+        <button class="tab" data-tab="lattes" role="tab">Specialty Lattes</button>
+        <button class="tab" data-tab="refreshers" role="tab">Refreshers</button>
+        <button class="tab" data-tab="energy" role="tab">Energy Boost</button>
+      </div>
+    </div>
+
+    <!-- Panels -->
+    <div class="menu-content" id="menuContent">
+      <div class="menu-panel active" id="tab-standard" data-img="assets/img2.jpg">
+        <div class="menu-items-grid">
+          <div class="menu-item">Espresso</div>
+          <div class="menu-item">Americano</div>
+          <div class="menu-item">Cappuccino</div>
+          <div class="menu-item">Latte</div>
+          <div class="menu-item">Mocha</div>
+          <div class="menu-item">Macchiato</div>
+          <div class="menu-item">Flat White</div>
+          <div class="menu-item">Cortado</div>
+          <div class="menu-item">Drip Coffee</div>
+          <div class="menu-item">Cold Brew</div>
+          <div class="menu-item">Doppio</div>
+        </div>
+      </div>
+      <div class="menu-panel" id="tab-specialty" data-img="assets/img20.jpg">
+        <div class="menu-items-grid">
+          <div class="menu-item">Arabic Coffee</div>
+          <div class="menu-item">Turkish Coffee</div>
+          <div class="menu-item">Café Cubano</div>
+          <div class="menu-item">Caffè Siciliano</div>
+          <div class="menu-item">Cafe Con Panela</div>
+          <div class="menu-item">Moroccan Tea</div>
+          <div class="menu-item">Karkade ✦</div>
+          <div class="menu-item">Karak Chai</div>
+          <div class="menu-item">Spiced Chai</div>
+          <div class="menu-item">Turkish Tea</div>
+        </div>
+      </div>
+      <div class="menu-panel" id="tab-matcha" data-img="assets/img6.jpg">
+        <div class="menu-items-grid">
+          <div class="menu-item">Double Matcha</div>
+          <div class="menu-item">Matcha Mojito</div>
+          <div class="menu-item">Strawberry Matcha</div>
+          <div class="menu-item">Coconut Thai Matcha</div>
+        </div>
+      </div>
+      <div class="menu-panel" id="tab-lattes" data-img="assets/img19.jpg">
+        <div class="menu-items-grid">
+          <div class="menu-item">Pistachio Latte</div>
+          <div class="menu-item">Spanish Latte</div>
+          <div class="menu-item">Fig Cream Latte</div>
+          <div class="menu-item">Biscotti Latte</div>
+          <div class="menu-item">Aztec Latte</div>
+          <div class="menu-item">Latte de Guayaba</div>
+        </div>
+      </div>
+      <div class="menu-panel" id="tab-refreshers" data-img="assets/img1.jpg">
+        <div class="menu-items-grid">
+          <div class="menu-item">Amazon Refresher</div>
+          <div class="menu-item">Sicilian Spark</div>
+          <div class="menu-item">Acai Refresher</div>
+          <div class="menu-item">Dragonfruit Refresher</div>
+        </div>
+      </div>
+      <div class="menu-panel" id="tab-energy" data-img="assets/img7.jpg">
+        <div class="menu-items-grid">
+          <div class="menu-item">Paradise Punch</div>
+          <div class="menu-item">Latin Lightning</div>
+        </div>
+        <p class="energy-note">Made with RedBull — ask your barista for details</p>
+      </div>
+    </div>
+
+    <!-- Add-ons -->
+    <div class="addons reveal-up" data-delay="0">
+      <div class="addon-card">
+        <div class="addon-icon">🌊</div>
+        <h4>Cold Foam Additions</h4>
+        <p class="addon-sub">Ask your barista for personalized options</p>
+        <div class="addon-list">
+          <span>Sweet Cream</span><span>Mocha Cream</span>
+          <span>Strawberry</span><span>Cardamom</span>
+        </div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon">🥛</div>
+        <h4>Milk Alternatives</h4>
+        <p class="addon-sub">Ask your barista for personalized options</p>
+        <div class="addon-list">
+          <span>Whole Milk</span><span>Almond Milk</span>
+          <span>2% Milk</span><span>Oat Milk</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="allergen-notice reveal-fade" data-delay="0">
+      ⚠ Café Del Mondo takes great care in preparing all food and beverages. Our products may contain or come into contact with common allergens including nuts, wheat, soy, dairy, and eggs. Customers with allergies are encouraged to inform staff before ordering. Café Del Mondo is not responsible for adverse reactions resulting from consumption.
+    </p>
+  </div>
+</section>
+
+<!-- ░░ GALLERY ░░ -->
+<section class="gallery section" id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow reveal-fade" data-delay="0">The Experience</span>
+      <h2 class="display-title reveal-up" data-delay="80">
+        Step Inside<br/><em>Our World</em>
+      </h2>
+    </div>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gal-item gal-tall reveal-up" data-delay="0">
+      <img src="assets/img16.jpg" alt="Bar counter with colorful tile wall"/>
+      <div class="gal-overlay"><span>The Bar</span></div>
+    </div>
+    <div class="gal-item reveal-up" data-delay="60">
+      <img src="assets/img10.jpg" alt="Cozy lounge seating"/>
+      <div class="gal-overlay"><span>Lounge</span></div>
+    </div>
+    <div class="gal-item reveal-up" data-delay="120">
+      <img src="assets/img12.jpg" alt="Bismillah calligraphy lounge"/>
+      <div class="gal-overlay"><span>Arabic Corner</span></div>
+    </div>
+    <div class="gal-item gal-wide reveal-up" data-delay="180">
+      <img src="assets/img5.jpg" alt="Three drinks on wooden tray"/>
+      <div class="gal-overlay"><span>Signature Trio</span></div>
+    </div>
+    <div class="gal-item reveal-up" data-delay="60">
+      <img src="assets/img4.jpg" alt="Drinks and dessert tray"/>
+      <div class="gal-overlay"><span>Treats & Sips</span></div>
+    </div>
+    <div class="gal-item gal-tall reveal-up" data-delay="0">
+      <img src="assets/img11.jpg" alt="Barista preparing drinks"/>
+      <div class="gal-overlay"><span>Behind the Bar</span></div>
+    </div>
+    <div class="gal-item reveal-up" data-delay="120">
+      <img src="assets/img18.jpg" alt="Ingredient jars"/>
+      <div class="gal-overlay"><span>Fresh Ingredients</span></div>
+    </div>
+    <div class="gal-item reveal-up" data-delay="180">
+      <img src="assets/img7.jpg" alt="Colorful drinks and desserts"/>
+      <div class="gal-overlay"><span>Menu Highlights</span></div>
+    </div>
+    <div class="gal-item gal-wide reveal-up" data-delay="60">
+      <img src="assets/img9.jpg" alt="Interior with olive tree and world map"/>
+      <div class="gal-overlay"><span>Mediterranean Soul</span></div>
+    </div>
+    <div class="gal-item reveal-up" data-delay="120">
+      <img src="assets/img13.jpg" alt="Four drinks on tray"/>
+      <div class="gal-overlay"><span>Daily Crafts</span></div>
+    </div>
+    <div class="gal-item reveal-up" data-delay="180">
+      <img src="assets/img1.jpg" alt="Overhead drinks shot"/>
+      <div class="gal-overlay"><span>From Above</span></div>
+    </div>
+    <div class="gal-item reveal-up" data-delay="60">
+      <img src="assets/img23.jpg" alt="Café atmosphere"/>
+      <div class="gal-overlay"><span>The Vibe</span></div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose">✕</button>
+    <button class="lb-prev" id="lbPrev">‹</button>
+    <div class="lb-img-wrap">
+      <img src="" alt="" id="lbImg"/>
+    </div>
+    <button class="lb-next" id="lbNext">›</button>
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+  <div class="lb-backdrop" id="lbBackdrop"></div>
+
+  <div class="gallery-cta centered reveal-fade" data-delay="0">
+    <a href="https://www.instagram.com/cafedelmondo_315" target="_blank" class="btn-gold">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      <span>@cafedelmondo_315</span>
+    </a>
+  </div>
+</section>
+
+<!-- ░░ VISIT ░░ -->
+<section class="visit section" id="visit">
+  <div class="container">
+    <div class="visit-layout">
+
+      <div class="visit-copy reveal-left" data-delay="0">
+        <span class="eyebrow reveal-fade" data-delay="80">Find Us</span>
+        <h2 class="display-title reveal-up" data-delay="140">Come Visit<br/><em>Our Café</em></h2>
+
+        <div class="visit-detail reveal-fade" data-delay="200">
+          <div class="visit-icon-wrap">📍</div>
+          <div>
+            <strong>110 Bleecker St</strong><br/>
+            Utica, NY, United States
+          </div>
+        </div>
+
+        <div class="visit-detail reveal-fade" data-delay="260">
+          <div class="visit-icon-wrap">📸</div>
+          <div>
+            <a href="https://www.instagram.com/cafedelmondo_315" target="_blank">@cafedelmondo_315</a>
+          </div>
+        </div>
+
+        <div class="hours-block reveal-up" data-delay="320">
+          <h4>Opening Hours</h4>
+          <div class="hours-grid">
+            <div class="hours-row">
+              <span>Monday</span><span>7:00 AM – 9:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <span>Tuesday</span><span>7:00 AM – 9:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <span>Wednesday</span><span>7:00 AM – 9:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <span>Thursday</span><span>7:00 AM – 9:00 PM</span>
+            </div>
+            <div class="hours-row highlight">
+              <span>Friday</span><span>7:00 AM – 10:00 PM</span>
+            </div>
+            <div class="hours-row highlight">
+              <span>Saturday</span><span>8:00 AM – 10:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <span>Sunday</span><span>8:00 AM – 6:00 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://maps.google.com/?q=110+Bleecker+St,+Utica,+NY+13501" target="_blank" class="btn-gold reveal-fade" data-delay="400">
+          <span>Open in Google Maps</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+      </div>
+
+      <div class="visit-map reveal-right" data-delay="0">
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2919.8!2d-75.2337!3d43.1009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d99ff0fb30abb5%3A0x7c0cf5f4c8e85b1e!2s110%20Bleecker%20St%2C%20Utica%2C%20NY%2013501!5e0!3m2!1sen!2sus!4v1710000000000"
+            width="100%" height="100%"
+            style="border:0;" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Café Del Mondo map">
+          </iframe>
+        </div>
+        <div class="map-card reveal-up" data-delay="200">
+          <img src="assets/logo.jpg" alt="Logo"/>
+          <div>
+            <strong>Café Del Mondo</strong>
+            <p>110 Bleecker St, Utica, NY</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ░░ IG CTA ░░ -->
+<section class="ig-cta">
+  <div class="ig-cta-media">
+    <img src="assets/img15.jpg" alt="Café fairy lights window"/>
+    <div class="ig-cta-overlay"></div>
+  </div>
+  <div class="ig-cta-content reveal-up" data-delay="0">
+    <div class="ig-cta-logo">
+      <img src="assets/logo.jpg" alt="Logo"/>
+    </div>
+    <p class="eyebrow light">Stay Connected</p>
+    <h2 class="display-title light">
+      Follow Our<br/><em>Journey</em>
+    </h2>
+    <p>Daily drinks, new arrivals, and behind-the-scenes moments from Utica's favourite café.</p>
+    <a href="https://www.instagram.com/cafedelmondo_315" target="_blank" class="btn-white">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @cafedelmondo_315
+    </a>
+  </div>
+</section>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="footer">
+  <div class="footer-top-deco" aria-hidden="true"></div>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand-col">
+        <img src="assets/logo.jpg" alt="Café Del Mondo" class="footer-logo"/>
+        <p class="footer-tagline">Global Flavors · Modern Vibes<br/>Serving Coffee & Culture 🤍☕️</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/cafedelmondo_315" target="_blank" class="social-btn" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://maps.google.com/?q=110+Bleecker+St,+Utica,+NY+13501" target="_blank" class="social-btn" aria-label="Google Maps">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <a href="#about">About Us</a>
+        <a href="#menu">Full Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Hours</h5>
+        <p>Mon – Thu &nbsp; 7am – 9pm</p>
+        <p>Friday &nbsp; 7am – 10pm</p>
+        <p>Saturday &nbsp; 8am – 10pm</p>
+        <p>Sunday &nbsp; 8am – 6pm</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Location</h5>
+        <p>110 Bleecker St<br/>Utica, NY<br/>United States</p>
+        <a href="https://maps.google.com/?q=110+Bleecker+St,+Utica,+NY+13501" target="_blank" class="footer-map-link">Get Directions ↗</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Café Del Mondo | مقهى العالم</p>
+      <p>Website designed by <a href="https://www.ravencorp.tech/" target="_blank" class="raven-link">Raven Corp.Tech</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script src="js/main.js"></script>
 </body>
 </html>
