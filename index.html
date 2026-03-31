@@ -12,19 +12,6 @@
 </head>
 <body>
 
-<!-- ░░ CURSOR ░░ -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-follower" id="cursorFollower"></div>
-
-<!-- ░░ PAGE LOADER ░░ -->
-<div class="loader" id="loader">
-  <div class="loader-inner">
-    <img src="assets/logo.jpg" alt="Café Del Mondo" class="loader-logo"/>
-    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
-    <p class="loader-text" id="loaderText">Brewing something beautiful…</p>
-  </div>
-</div>
-
 <!-- ░░ NAV ░░ -->
 <nav class="nav" id="nav">
   <div class="nav-container">
@@ -32,7 +19,7 @@
       <img src="assets/logo.jpg" alt="Logo" class="nav-logo-img"/>
       <span class="nav-brand-text">
         <span class="en">Café Del Mondo</span>
-        <span class="ar">مقهى العالم</span>
+        <span class="ar" lang="ar" dir="rtl">مقهى العالم</span>
       </span>
     </a>
 
@@ -66,12 +53,12 @@
 
   <div class="hero-content">
     <div class="hero-badge reveal-fade" data-delay="0">
-      <span>✦ Utica, NY ✦</span>
+      <span>Utica, NY</span>
     </div>
     <h1 class="hero-title">
       <span class="hero-line reveal-clip" data-delay="100">Café Del</span>
       <span class="hero-line italic reveal-clip" data-delay="220">Mondo</span>
-      <span class="hero-line arabic reveal-clip" data-delay="340">مقهى العالم</span>
+      <span class="hero-line arabic reveal-clip" data-delay="340" lang="ar" dir="rtl">مقهى العالم</span>
     </h1>
     <p class="hero-tagline reveal-fade" data-delay="500">
       Global Flavors &nbsp;·&nbsp; Modern Vibes &nbsp;·&nbsp; Crafted With Care 🤍
@@ -85,18 +72,9 @@
     </div>
   </div>
 
-  <div class="hero-scroll-cue">
-    <div class="scroll-mouse">
-      <div class="scroll-wheel"></div>
-    </div>
-    <span>Scroll</span>
-  </div>
-
-  <!-- floating stat pills -->
-  <div class="hero-pills">
-    <div class="hero-pill reveal-fade" data-delay="800">☕ 40+ Drinks</div>
-    <div class="hero-pill reveal-fade" data-delay="950">🌍 Global Flavors</div>
-    <div class="hero-pill reveal-fade" data-delay="1100">🤍 Muslim-Owned</div>
+  <div class="hero-scroll-cue reveal-fade" data-delay="1000">
+    <div class="scroll-line"></div>
+    <span>Discover</span>
   </div>
 </section>
 
@@ -141,21 +119,21 @@
 
       <!-- Left: image collage -->
       <div class="about-collage">
-        <div class="collage-main reveal-up" data-delay="0">
+        <figure class="collage-main reveal-up" data-delay="0">
           <img src="assets/img8.jpg" alt="Café interior — colorful Talavera tile wall"/>
-          <div class="collage-badge">Est. 2024</div>
-        </div>
+          <figcaption class="collage-badge">Est. 2024</figcaption>
+        </figure>
         <div class="collage-secondary">
-          <div class="collage-sm reveal-up" data-delay="120">
+          <figure class="collage-sm reveal-up" data-delay="120">
             <img src="assets/img12.jpg" alt="Arabic lounge with Bismillah calligraphy"/>
-          </div>
-          <div class="collage-sm reveal-up" data-delay="240">
+          </figure>
+          <figure class="collage-sm reveal-up" data-delay="240">
             <img src="assets/img9.jpg" alt="Interior with olive tree"/>
-          </div>
+          </figure>
         </div>
-        <div class="collage-accent reveal-up" data-delay="360">
+        <figure class="collage-accent reveal-up" data-delay="360">
           <img src="assets/img16.jpg" alt="Bar counter with botanical garnishes"/>
-        </div>
+        </figure>
       </div>
 
       <!-- Right: text -->
@@ -172,22 +150,22 @@
           Our name says it all: <em>Del Mondo</em> — "of the world." From velvety Arabic Coffee and ritually brewed Karak Chai to vibrant Matcha Mojitos and bold Aztec Lattes, every sip is a passport stamp. Hand-painted Talavera tiles, an olive tree, antique maps, and Bismillah calligraphy make every corner a discovery.
         </p>
 
-        <div class="about-pillars reveal-fade" data-delay="340">
-          <div class="pillar">
+        <div class="about-pillars">
+          <article class="pillar reveal-up" data-delay="100">
             <span class="pillar-icon">🌍</span>
             <strong>Global Flavors</strong>
             <p>40+ drinks from Arabic, Turkish, Latin & beyond</p>
-          </div>
-          <div class="pillar">
+          </article>
+          <article class="pillar reveal-up" data-delay="300">
             <span class="pillar-icon">✨</span>
             <strong>Modern Vibes</strong>
             <p>Warm, curated space for work, rest & wonder</p>
-          </div>
-          <div class="pillar">
+          </article>
+          <article class="pillar reveal-up" data-delay="500">
             <span class="pillar-icon">🤍</span>
             <strong>Crafted With Care</strong>
             <p>Real ingredients, real love, real community</p>
-          </div>
+          </article>
         </div>
       </div>
 
@@ -208,8 +186,13 @@
         Drinks You'll<br/><em>Dream About</em>
       </h2>
     </div>
-    <div class="sigs-scroll">
-      <div class="sigs-track">
+    <div class="sigs-wrap">
+      <button class="sigs-btn prev" id="sigs-prev" type="button" aria-label="Previous">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+
+      <div class="sigs-scroll">
+        <div class="sigs-track">
 
         <div class="sig-card reveal-up" data-delay="0">
           <div class="sig-img">
@@ -271,7 +254,12 @@
           </div>
         </div>
 
+        </div>
       </div>
+
+      <button class="sigs-btn next" id="sigs-next" type="button" aria-label="Next">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -317,10 +305,6 @@
 
 <!-- ░░ MENU ░░ -->
 <section class="menu section" id="menu">
-  <div class="menu-bg-deco" aria-hidden="true">
-    <div class="deco-circle c1"></div>
-    <div class="deco-circle c2"></div>
-  </div>
   <div class="container">
     <div class="section-head centered">
       <span class="eyebrow reveal-fade" data-delay="0">Our Menu</span>
@@ -332,81 +316,82 @@
       </p>
     </div>
 
-    <!-- Tabs -->
-    <div class="menu-tabs-wrap">
-      <div class="menu-tabs" id="menuTabs" role="tablist">
-        <button class="tab active" data-tab="standard" role="tab" aria-selected="true">Standard Coffee</button>
-        <button class="tab" data-tab="specialty" role="tab">Specialty Coffee & Tea</button>
-        <button class="tab" data-tab="matcha" role="tab">Specialty Matcha</button>
-        <button class="tab" data-tab="lattes" role="tab">Specialty Lattes</button>
-        <button class="tab" data-tab="refreshers" role="tab">Refreshers</button>
-        <button class="tab" data-tab="energy" role="tab">Energy Boost</button>
-      </div>
-    </div>
+    <p class="menu-mobile-hint" aria-hidden="true">Swipe cards horizontally to explore -></p>
 
-    <!-- Panels -->
-    <div class="menu-content" id="menuContent">
-      <div class="menu-panel active" id="tab-standard" data-img="assets/img2.jpg">
-        <div class="menu-items-grid">
-          <div class="menu-item">Espresso</div>
-          <div class="menu-item">Americano</div>
-          <div class="menu-item">Cappuccino</div>
-          <div class="menu-item">Latte</div>
-          <div class="menu-item">Mocha</div>
-          <div class="menu-item">Macchiato</div>
-          <div class="menu-item">Flat White</div>
-          <div class="menu-item">Cortado</div>
-          <div class="menu-item">Drip Coffee</div>
-          <div class="menu-item">Cold Brew</div>
-          <div class="menu-item">Doppio</div>
-        </div>
+    <!-- Categories Grid -->
+    <div class="menu-masonry">
+      <div class="menu-category-card reveal-up" data-delay="0">
+        <h3>Standard Coffee</h3>
+        <ul class="menu-category-list">
+          <li>Espresso</li>
+          <li>Americano</li>
+          <li>Cappuccino</li>
+          <li>Latte</li>
+          <li>Mocha</li>
+          <li>Macchiato</li>
+          <li>Flat White</li>
+          <li>Cortado</li>
+          <li>Drip Coffee</li>
+          <li>Cold Brew</li>
+          <li>Doppio</li>
+        </ul>
       </div>
-      <div class="menu-panel" id="tab-specialty" data-img="assets/img20.jpg">
-        <div class="menu-items-grid">
-          <div class="menu-item">Arabic Coffee</div>
-          <div class="menu-item">Turkish Coffee</div>
-          <div class="menu-item">Café Cubano</div>
-          <div class="menu-item">Caffè Siciliano</div>
-          <div class="menu-item">Cafe Con Panela</div>
-          <div class="menu-item">Moroccan Tea</div>
-          <div class="menu-item">Karkade ✦</div>
-          <div class="menu-item">Karak Chai</div>
-          <div class="menu-item">Spiced Chai</div>
-          <div class="menu-item">Turkish Tea</div>
-        </div>
+
+      <div class="menu-category-card reveal-up" data-delay="100">
+        <h3>Specialty Coffee & Tea</h3>
+        <ul class="menu-category-list">
+          <li>Arabic Coffee</li>
+          <li>Turkish Coffee</li>
+          <li>Café Cubano</li>
+          <li>Caffè Siciliano</li>
+          <li>Cafe Con Panela</li>
+          <li>Moroccan Tea</li>
+          <li><span lang="ar" dir="rtl">Karkade ✦</span></li>
+          <li>Karak Chai</li>
+          <li>Spiced Chai</li>
+          <li>Turkish Tea</li>
+        </ul>
       </div>
-      <div class="menu-panel" id="tab-matcha" data-img="assets/img6.jpg">
-        <div class="menu-items-grid">
-          <div class="menu-item">Double Matcha</div>
-          <div class="menu-item">Matcha Mojito</div>
-          <div class="menu-item">Strawberry Matcha</div>
-          <div class="menu-item">Coconut Thai Matcha</div>
-        </div>
+
+      <div class="menu-category-card reveal-up" data-delay="200">
+        <h3>Specialty Matcha</h3>
+        <ul class="menu-category-list">
+          <li>Double Matcha</li>
+          <li>Matcha Mojito</li>
+          <li>Strawberry Matcha</li>
+          <li>Coconut Thai Matcha</li>
+        </ul>
       </div>
-      <div class="menu-panel" id="tab-lattes" data-img="assets/img19.jpg">
-        <div class="menu-items-grid">
-          <div class="menu-item">Pistachio Latte</div>
-          <div class="menu-item">Spanish Latte</div>
-          <div class="menu-item">Fig Cream Latte</div>
-          <div class="menu-item">Biscotti Latte</div>
-          <div class="menu-item">Aztec Latte</div>
-          <div class="menu-item">Latte de Guayaba</div>
-        </div>
+
+      <div class="menu-category-card reveal-up" data-delay="300">
+        <h3>Specialty Lattes</h3>
+        <ul class="menu-category-list">
+          <li>Pistachio Latte</li>
+          <li>Spanish Latte</li>
+          <li>Fig Cream Latte</li>
+          <li>Biscotti Latte</li>
+          <li>Aztec Latte</li>
+          <li>Latte de Guayaba</li>
+        </ul>
       </div>
-      <div class="menu-panel" id="tab-refreshers" data-img="assets/img1.jpg">
-        <div class="menu-items-grid">
-          <div class="menu-item">Amazon Refresher</div>
-          <div class="menu-item">Sicilian Spark</div>
-          <div class="menu-item">Acai Refresher</div>
-          <div class="menu-item">Dragonfruit Refresher</div>
-        </div>
+
+      <div class="menu-category-card reveal-up" data-delay="400">
+        <h3>Refreshers</h3>
+        <ul class="menu-category-list">
+          <li>Amazon Refresher</li>
+          <li>Sicilian Spark</li>
+          <li>Acai Refresher</li>
+          <li>Dragonfruit Refresher</li>
+        </ul>
       </div>
-      <div class="menu-panel" id="tab-energy" data-img="assets/img7.jpg">
-        <div class="menu-items-grid">
-          <div class="menu-item">Paradise Punch</div>
-          <div class="menu-item">Latin Lightning</div>
-        </div>
-        <p class="energy-note">Made with RedBull — ask your barista for details</p>
+
+      <div class="menu-category-card reveal-up" data-delay="500">
+        <h3>Energy Boost</h3>
+        <ul class="menu-category-list">
+          <li>Paradise Punch</li>
+          <li>Latin Lightning</li>
+        </ul>
+        <p class="energy-note">Made with RedBull — ask your barista</p>
       </div>
     </div>
 
@@ -449,55 +434,67 @@
     </div>
   </div>
 
-  <div class="gallery-grid">
-    <div class="gal-item gal-tall reveal-up" data-delay="0">
-      <img src="assets/img16.jpg" alt="Bar counter with colorful tile wall"/>
-      <div class="gal-overlay"><span>The Bar</span></div>
+  <div class="gallery-wrap">
+    <button class="gallery-btn prev" id="gallery-prev" type="button" aria-label="Previous">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+
+    <div class="gallery-scroll">
+      <div class="gallery-track">
+        <div class="gal-item gal-tall reveal-up" data-delay="0">
+          <img src="assets/img16.jpg" alt="Bar counter with colorful tile wall"/>
+          <div class="gal-overlay"><span>The Bar</span></div>
+        </div>
+        <div class="gal-item reveal-up" data-delay="60">
+          <img src="assets/img10.jpg" alt="Cozy lounge seating"/>
+          <div class="gal-overlay"><span>Lounge</span></div>
+        </div>
+        <div class="gal-item reveal-up" data-delay="120">
+          <img src="assets/img12.jpg" alt="Bismillah calligraphy lounge"/>
+          <div class="gal-overlay"><span>Arabic Corner</span></div>
+        </div>
+        <div class="gal-item gal-wide reveal-up" data-delay="180">
+          <img src="assets/img5.jpg" alt="Three drinks on wooden tray"/>
+          <div class="gal-overlay"><span>Signature Trio</span></div>
+        </div>
+        <div class="gal-item reveal-up" data-delay="60">
+          <img src="assets/img4.jpg" alt="Drinks and dessert tray"/>
+          <div class="gal-overlay"><span>Treats & Sips</span></div>
+        </div>
+        <div class="gal-item gal-tall reveal-up" data-delay="0">
+          <img src="assets/img11.jpg" alt="Barista preparing drinks"/>
+          <div class="gal-overlay"><span>Behind the Bar</span></div>
+        </div>
+        <div class="gal-item reveal-up" data-delay="120">
+          <img src="assets/img18.jpg" alt="Ingredient jars"/>
+          <div class="gal-overlay"><span>Fresh Ingredients</span></div>
+        </div>
+        <div class="gal-item reveal-up" data-delay="180">
+          <img src="assets/img7.jpg" alt="Colorful drinks and desserts"/>
+          <div class="gal-overlay"><span>Menu Highlights</span></div>
+        </div>
+        <div class="gal-item gal-wide reveal-up" data-delay="60">
+          <img src="assets/img9.jpg" alt="Interior with olive tree and world map"/>
+          <div class="gal-overlay"><span>Mediterranean Soul</span></div>
+        </div>
+        <div class="gal-item reveal-up" data-delay="120">
+          <img src="assets/img13.jpg" alt="Four drinks on tray"/>
+          <div class="gal-overlay"><span>Daily Crafts</span></div>
+        </div>
+        <div class="gal-item reveal-up" data-delay="180">
+          <img src="assets/img1.jpg" alt="Overhead drinks shot"/>
+          <div class="gal-overlay"><span>From Above</span></div>
+        </div>
+        <div class="gal-item reveal-up" data-delay="60">
+          <img src="assets/img23.jpg" alt="Café atmosphere"/>
+          <div class="gal-overlay"><span>The Vibe</span></div>
+        </div>
+      </div>
     </div>
-    <div class="gal-item reveal-up" data-delay="60">
-      <img src="assets/img10.jpg" alt="Cozy lounge seating"/>
-      <div class="gal-overlay"><span>Lounge</span></div>
-    </div>
-    <div class="gal-item reveal-up" data-delay="120">
-      <img src="assets/img12.jpg" alt="Bismillah calligraphy lounge"/>
-      <div class="gal-overlay"><span>Arabic Corner</span></div>
-    </div>
-    <div class="gal-item gal-wide reveal-up" data-delay="180">
-      <img src="assets/img5.jpg" alt="Three drinks on wooden tray"/>
-      <div class="gal-overlay"><span>Signature Trio</span></div>
-    </div>
-    <div class="gal-item reveal-up" data-delay="60">
-      <img src="assets/img4.jpg" alt="Drinks and dessert tray"/>
-      <div class="gal-overlay"><span>Treats & Sips</span></div>
-    </div>
-    <div class="gal-item gal-tall reveal-up" data-delay="0">
-      <img src="assets/img11.jpg" alt="Barista preparing drinks"/>
-      <div class="gal-overlay"><span>Behind the Bar</span></div>
-    </div>
-    <div class="gal-item reveal-up" data-delay="120">
-      <img src="assets/img18.jpg" alt="Ingredient jars"/>
-      <div class="gal-overlay"><span>Fresh Ingredients</span></div>
-    </div>
-    <div class="gal-item reveal-up" data-delay="180">
-      <img src="assets/img7.jpg" alt="Colorful drinks and desserts"/>
-      <div class="gal-overlay"><span>Menu Highlights</span></div>
-    </div>
-    <div class="gal-item gal-wide reveal-up" data-delay="60">
-      <img src="assets/img9.jpg" alt="Interior with olive tree and world map"/>
-      <div class="gal-overlay"><span>Mediterranean Soul</span></div>
-    </div>
-    <div class="gal-item reveal-up" data-delay="120">
-      <img src="assets/img13.jpg" alt="Four drinks on tray"/>
-      <div class="gal-overlay"><span>Daily Crafts</span></div>
-    </div>
-    <div class="gal-item reveal-up" data-delay="180">
-      <img src="assets/img1.jpg" alt="Overhead drinks shot"/>
-      <div class="gal-overlay"><span>From Above</span></div>
-    </div>
-    <div class="gal-item reveal-up" data-delay="60">
-      <img src="assets/img23.jpg" alt="Café atmosphere"/>
-      <div class="gal-overlay"><span>The Vibe</span></div>
-    </div>
+
+    <button class="gallery-btn next" id="gallery-next" type="button" aria-label="Next">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
   </div>
 
   <!-- Lightbox -->
@@ -666,7 +663,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p>© 2025 Café Del Mondo | مقهى العالم</p>
+      <p>© 2025 Café Del Mondo | <span lang="ar" dir="rtl">مقهى العالم</span></p>
       <p>Website designed by <a href="https://www.ravencorp.tech/" target="_blank" class="raven-link">Raven Corp.Tech</a></p>
     </div>
   </div>
